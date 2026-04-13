@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TODO App</title>
+</head>
+<body>
+
+<h1>🚀 TODO List</h1>
+
+<input id="task" placeholder="Enter task" />
+<button onclick="addTodo()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+const API = "http://ae0383838a5994c3fb81ef179b344f5d-1484838897.ap-south-1.elb.amazonaws.com";
+async function loadTodos() {
+  const res = await fetch(API + "/todos");
+  const data = await res.json();
+
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  data.forEach(t => {
+    const li = document.createElement("li");
+    li.innerText = t.task;
+    list.appendChild(li);
+  });
+}
+
+async function addTodo() {
+  const task = document.getElementById("task").value;
+
+  await fetch(API + "/todos", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ task })
+  });
+
+  document.getElementById("task").value = "";
+  loadTodos();
+}
+
+loadTodos();
+</script>
+
+</body>
+</html>
